@@ -4,10 +4,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-// Keys of CalculationMethod and values of Madhab in the `adhan` library the app uses.
+// Keys of CalculationMethod and values of Madhab in the `adhan` library the app uses, plus the
+// app's own SyrianAwqaf: no calculation, the bundled Syrian table of the nearest city.
 const CalculationMethods = [
   "MuslimWorldLeague", "Egyptian", "Karachi", "UmmAlQura", "Dubai", "MoonsightingCommittee",
-  "NorthAmerica", "Kuwait", "Qatar", "Singapore", "Tehran", "Turkey", "Other",
+  "NorthAmerica", "Kuwait", "Qatar", "Singapore", "Tehran", "Turkey", "Other", "SyrianAwqaf",
 ];
 const Madhabs = ["shafi", "hanafi"];
 const PrayerOffsetKeys = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"];
@@ -41,11 +42,11 @@ test("corrections.json has schemaVersion 1 and only known fields", () => {
   }
 });
 
-test("Syria matches the Awqaf «مسجدك» app: MWL, Shafi, Asr +2, Maghrib +2", () => {
+test("Syria shows the app's bundled tables as they are: SyrianAwqaf, Shafi, no extra minutes", () => {
   const { method, madhab, offsetsMinutes } = corrections.countries.SY;
   assert.deepEqual({ method, madhab, offsetsMinutes }, {
-    method: "MuslimWorldLeague",
+    method: "SyrianAwqaf",
     madhab: "shafi",
-    offsetsMinutes: { asr: 2, maghrib: 2 },
+    offsetsMinutes: {},
   });
 });

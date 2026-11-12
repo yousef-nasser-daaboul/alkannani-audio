@@ -2,12 +2,9 @@
   "schemaVersion": 1,
   "countries": {
     "SY": {
-      "method": "MuslimWorldLeague",
+      "method": "SyrianAwqaf",
       "madhab": "shafi",
-      "offsetsMinutes": {
-        "asr": 2,
-        "maghrib": 2
-      },
+      "offsetsMinutes": {},
       "cities": {}
     }
   }
